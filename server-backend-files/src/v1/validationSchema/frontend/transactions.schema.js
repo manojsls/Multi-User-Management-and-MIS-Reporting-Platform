@@ -1,0 +1,33 @@
+const Joi = require("@hapi/joi");
+ 
+exports.addTransactionsSchema = Joi.object({
+  company: Joi.string().required(),
+  franchise: Joi.string().required(),
+  dispenser: Joi.string().required(),
+  pumpNo: Joi.number().required(),
+  nozzleNo: Joi.number().required(),
+  product: Joi.string().required(),
+  productPrice: Joi.string().required(),
+  asset: Joi.string().allow(null, "").optional(),
+  assetNo: Joi.string().allow(null, "").optional(),
+  assetTagId: Joi.string().allow(null, "").optional(),
+  vendorEmail: Joi.string().allow(null, "").optional(),
+  assetOrderId: Joi.string().allow(null, "").optional(),
+  orderId: Joi.string().allow(null, "").optional(),
+  deliveryDate: Joi.string().allow(null, "").optional(),
+  orderDate: Joi.string().allow(null, "").optional(),
+  localId: Joi.number().required(),
+  transactionNo: Joi.string().required(),
+  transactionOnlyNo: Joi.string().required(),
+  receiptNo: Joi.string().required(),
+  fuelingStartTime: Joi.string().required(),
+  fuelingStopTime: Joi.string().required(),
+  presetQuantity: Joi.number().allow(null, "").optional(),
+  deliveredQuantity: Joi.number().required(),
+  unitPrice: Joi.number().required(),
+  currency: Joi.string().required(),
+  totalAmount: Joi.number().required(),
+  initialTotalizer: Joi.number().required(),
+  finalTotalizer: Joi.number().required(),
+  presetType: Joi.string().allow(null, "").optional()
+});
